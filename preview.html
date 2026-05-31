@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POPLIOTMOVIE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0f;--bg2:#141416;--bg3:#1a1a1e;--bg4:#222228;--surface:#1e1e24;--border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--text:#f0f0f5;--text2:#9090a8;--text3:#5c5c70;--accent:#e8365d;--accent2:#ff6b8a;--gold:#f5b942;--teal:#29d9c2;--purple:#9b6ff5;--radius:12px;--radius-lg:20px;--radius-xl:28px;--font-head:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.6;min-height:100vh;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;font-family:var(--font-body);border:none;}
+input,select,textarea{font-family:var(--font-body);}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px;}
+.hidden{display:none!important;}.page{display:none;}.page.active{display:block;}
+.w-full{width:100%;}.text-accent{color:var(--accent);}.text-gold{color:var(--gold);}.text-teal{color:var(--teal);}.text-muted{color:var(--text2);}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;letter-spacing:.5px;padding:3px 10px;border-radius:50px;text-transform:uppercase;}
+.badge-accent{background:rgba(232,54,93,0.15);color:var(--accent2);border:1px solid rgba(232,54,93,0.25);}
+.badge-teal{background:rgba(41,217,194,0.12);color:var(--teal);border:1px solid rgba(41,217,194,0.2);}
+.badge-gold{background:rgba(245,185,66,0.12);color:var(--gold);border:1px solid rgba(245,185,66,0.2);}
+.badge-purple{background:rgba(155,111,245,0.12);color:var(--purple);border:1px solid rgba(155,111,245,0.2);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:var(--radius);font-size:14px;font-weight:600;transition:all .2s ease;font-family:var(--font-body);}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 0 20px rgba(232,54,93,0.3);}
+.btn-primary:hover{background:#d42e52;transform:translateY(-1px);}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border2);}
+.btn-outline:hover{background:var(--bg4);}
+.btn-ghost{background:transparent;color:var(--text2);}
+.btn-ghost:hover{color:var(--text);background:var(--bg4);border-radius:var(--radius);}
+.btn-teal{background:var(--teal);color:#0d2320;font-weight:700;}
+.btn-teal:hover{filter:brightness(1.1);}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group label{font-size:13px;color:var(--text2);font-weight:500;}
+.form-control{background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);padding:11px 14px;font-size:14px;outline:none;transition:border-color .2s;width:100%;}
+.form-control:focus{border-color:var(--accent);}
+.form-control::placeholder{color:var(--text3);}
+select.form-control option{background:var(--bg4);}
+/* LANDING */
+.landing-bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(232,54,93,0.18) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 90% 80%,rgba(155,111,245,0.12) 0%,transparent 50%),var(--bg);}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 5%;background:rgba(13,13,15,0.75);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--font-head);font-size:22px;font-weight:800;letter-spacing:-0.5px;}
+.nav-logo span{color:var(--accent);}
+.nav-actions{display:flex;align-items:center;gap:10px;}
+.hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 5% 60px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(232,54,93,0.1);border:1px solid rgba(232,54,93,0.2);border-radius:50px;padding:6px 16px;font-size:12px;font-weight:600;letter-spacing:.8px;color:var(--accent2);text-transform:uppercase;margin-bottom:28px;}
+.hero-title{font-family:var(--font-head);font-size:clamp(48px,9vw,96px);font-weight:800;line-height:.95;letter-spacing:-3px;margin-bottom:24px;}
+.hero-title .line2{color:var(--accent);display:block;}
+.hero-sub{font-size:clamp(16px,2vw,19px);color:var(--text2);max-width:560px;line-height:1.7;margin-bottom:40px;}
+.hero-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;}
+/* AUTH */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-xl);width:100%;max-width:420px;padding:36px;position:relative;animation:slideUp .25s ease;}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:var(--bg4);color:var(--text2);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;border:none;transition:background .2s;}
+.modal-close:hover{background:var(--accent);color:#fff;}
+.modal-logo{font-family:var(--font-head);font-size:28px;font-weight:800;text-align:center;margin-bottom:4px;letter-spacing:-1px;}
+.modal-logo span{color:var(--accent);}
+.modal-sub{text-align:center;color:var(--text2);font-size:14px;margin-bottom:28px;}
+.auth-tabs{display:flex;background:var(--bg4);border-radius:10px;padding:3px;margin-bottom:24px;}
+.auth-tab{flex:1;padding:9px;border-radius:8px;text-align:center;font-size:14px;font-weight:600;cursor:pointer;color:var(--text2);transition:all .2s;border:none;background:transparent;font-family:var(--font-body);}
+.auth-tab.active{background:var(--accent);color:#fff;}
+.auth-form-panel{display:none;flex-direction:column;gap:14px;}
+.auth-form-panel.active{display:flex;}
+.auth-divider{display:flex;align-items:center;gap:10px;color:var(--text3);font-size:12px;margin:4px 0;}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+/* APP */
+.app-layout{display:flex;min-height:100vh;}
+.sidebar{width:240px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:24px 0;position:fixed;top:0;left:0;bottom:0;z-index:50;}
+.sidebar-logo{font-family:var(--font-head);font-size:20px;font-weight:800;padding:0 20px 24px;border-bottom:1px solid var(--border);margin-bottom:16px;letter-spacing:-0.5px;}
+.sidebar-logo span{color:var(--accent);}
+.sidebar-label{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);padding:12px 20px 6px;}
+.sidebar-nav{display:flex;flex-direction:column;padding:0 12px;gap:2px;flex:1;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:500;color:var(--text2);cursor:pointer;transition:all .18s;border:none;background:transparent;width:100%;text-align:left;font-family:var(--font-body);}
+.nav-item .ni{font-size:18px;flex-shrink:0;}
+.nav-item:hover{background:var(--bg4);color:var(--text);}
+.nav-item.active{background:rgba(232,54,93,0.12);color:var(--accent2);}
+.sidebar-bottom{padding:12px;border-top:1px solid var(--border);margin-top:auto;}
+.user-chip{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;transition:background .18s;}
+.user-chip:hover{background:var(--bg4);}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--purple));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;font-family:var(--font-head);}
+.user-chip-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.user-chip-role{font-size:11px;color:var(--text2);}
+.main-content{flex:1;margin-left:240px;min-height:100vh;}
+.app-header{position:sticky;top:0;z-index:40;background:rgba(13,13,15,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:16px 32px;display:flex;align-items:center;gap:16px;}
+.search-bar{flex:1;max-width:500px;display:flex;align-items:center;gap:10px;background:var(--bg4);border:1px solid var(--border);border-radius:50px;padding:9px 16px;transition:border-color .2s;}
+.search-bar:focus-within{border-color:var(--accent);}
+.search-bar input{background:none;border:none;color:var(--text);font-size:14px;outline:none;flex:1;width:100%;font-family:var(--font-body);}
+.search-bar input::placeholder{color:var(--text3);}
+.app-view{display:none;padding:32px;}
+.app-view.active{display:block;}
+/* DASHBOARD */
+.section-title{font-family:var(--font-head);font-size:clamp(22px,3.5vw,34px);font-weight:800;letter-spacing:-1px;margin-bottom:8px;}
+.dash-welcome{margin-bottom:32px;}
+.dash-welcome h1{font-family:var(--font-head);font-size:30px;font-weight:800;letter-spacing:-1px;}
+.dash-welcome p{color:var(--text2);margin-top:6px;}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:32px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;}
+.stat-val{font-family:var(--font-head);font-size:32px;font-weight:800;line-height:1;}
+.stat-label{font-size:12px;color:var(--text2);margin-top:4px;}
+.dash-sections{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:900px){.dash-sections{grid-template-columns:1fr;}}
+.dash-section-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;}
+.dsc-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.dsc-header h3{font-family:var(--font-head);font-size:15px;font-weight:700;}
+.dsc-body{padding:16px 20px;}
+.list-item{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--border);}
+.list-item:last-child{border-bottom:none;}
+.list-thumb{width:36px;height:52px;object-fit:cover;border-radius:6px;background:var(--bg4);flex-shrink:0;}
+.list-info h4{font-size:13px;font-weight:600;}
+.list-info p{font-size:12px;color:var(--text2);}
+.match-pill{margin-left:auto;display:flex;align-items:center;gap:4px;background:rgba(232,54,93,.12);border-radius:50px;padding:4px 10px;font-size:11px;color:var(--accent2);font-weight:600;white-space:nowrap;}
+/* CATALOG */
+.catalog-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;}
+.filter-btn{padding:7px 16px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text2);transition:all .18s;font-family:var(--font-body);}
+.filter-btn:hover{border-color:var(--border2);color:var(--text);}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;}
+.media-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;}
+.media-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.5);border-color:var(--border2);}
+.media-card-poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--bg4);display:block;}
+.media-card-body{padding:10px 12px 12px;}
+.media-card-title{font-family:var(--font-head);font-size:13px;font-weight:700;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.media-card-meta{font-size:11px;color:var(--text2);}
+.like-btn{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:rgba(13,13,15,0.85);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:transform .2s,background .2s;}
+.like-btn:hover{transform:scale(1.2);}
+.like-btn.liked{background:var(--accent);}
+.card-badge{position:absolute;top:8px;left:8px;}
+.poster-ph{width:100%;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;font-size:48px;opacity:.2;background:var(--bg4);}
+/* SKELETON */
+.skeleton{background:linear-gradient(90deg,var(--bg4) 25%,var(--bg3) 50%,var(--bg4) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;}
+@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+/* DETAIL */
+.detail-modal{max-width:700px;padding:0;overflow:hidden;max-height:90vh;overflow-y:auto;}
+.detail-hero{position:relative;aspect-ratio:16/7;overflow:hidden;flex-shrink:0;}
+.detail-hero img{width:100%;height:100%;object-fit:cover;}
+.detail-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,var(--bg2) 100%);}
+.detail-actions{position:absolute;bottom:16px;left:20px;right:20px;display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;}
+.detail-title-big{font-family:var(--font-head);font-size:24px;font-weight:800;letter-spacing:-0.5px;flex:1 0 100%;margin-bottom:8px;}
+.detail-body{padding:20px;}
+.detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center;}
+.detail-desc{color:var(--text2);font-size:14px;line-height:1.7;margin-bottom:20px;}
+.platforms-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.platform-chip{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;border:1px solid var(--border);}
+.pf-netflix{background:rgba(229,9,20,.1);color:#ff4444;border-color:rgba(229,9,20,.2);}
+.pf-disney{background:rgba(85,119,255,.1);color:#5577ff;border-color:rgba(85,119,255,.2);}
+.pf-hbo{background:rgba(155,111,245,.1);color:var(--purple);border-color:rgba(155,111,245,.2);}
+.pf-prime{background:rgba(0,168,225,.1);color:#00a8e1;border-color:rgba(0,168,225,.2);}
+.pf-apple{background:rgba(240,240,240,.08);color:var(--text);border-color:var(--border2);}
+.trailer-btn{display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:var(--radius);background:rgba(255,0,0,0.12);border:1px solid rgba(255,0,0,0.25);color:#ff5555;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s;font-family:var(--font-body);}
+.trailer-btn:hover{background:rgba(255,0,0,0.22);}
+/* MATCH */
+.match-container{display:flex;flex-direction:column;align-items:center;padding:20px 0 40px;min-height:calc(100vh - 80px);}
+.match-header{text-align:center;margin-bottom:32px;}
+.match-header h2{font-family:var(--font-head);font-size:28px;font-weight:800;letter-spacing:-1px;}
+.match-header p{color:var(--text2);margin-top:6px;}
+.swipe-stack{position:relative;width:min(320px,85vw);height:min(480px,70vh);min-height:380px;margin-bottom:28px;}
+.swipe-card{position:absolute;inset:0;border-radius:var(--radius-xl);overflow:hidden;cursor:grab;user-select:none;transition:transform .08s ease,opacity .15s ease;box-shadow:0 20px 60px rgba(0,0,0,.7);border:1px solid var(--border2);}
+.swipe-card:active{cursor:grabbing;}
+.swipe-card img{width:100%;height:100%;object-fit:cover;display:block;}
+.swipe-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.92));padding:40px 20px 20px;}
+.swipe-title{font-family:var(--font-head);font-size:20px;font-weight:800;margin-bottom:4px;}
+.swipe-meta{font-size:13px;color:rgba(255,255,255,.7);margin-bottom:10px;}
+.swipe-ind{position:absolute;top:20px;padding:8px 18px;border-radius:8px;font-family:var(--font-head);font-size:20px;font-weight:800;opacity:0;pointer-events:none;border:3px solid;}
+.swipe-ind.like{right:20px;color:var(--teal);border-color:var(--teal);transform:rotate(15deg);}
+.swipe-ind.nope{left:20px;color:var(--accent);border-color:var(--accent);transform:rotate(-15deg);}
+.swipe-actions{display:flex;gap:16px;align-items:center;}
+.swipe-btn{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;transition:transform .2s;border:none;}
+.swipe-btn:hover{transform:scale(1.1);}
+.sb-nope{background:rgba(232,54,93,.15);color:var(--accent);}
+.sb-nope:hover{background:var(--accent);color:#fff;}
+.sb-like{background:rgba(41,217,194,.15);color:var(--teal);}
+.sb-like:hover{background:var(--teal);color:#0d2320;}
+.sb-star{width:46px;height:46px;background:rgba(245,185,66,.12);color:var(--gold);font-size:20px;}
+.sb-star:hover{background:var(--gold);color:#2a1f00;}
+.match-notif{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:linear-gradient(135deg,var(--accent),var(--purple));color:#fff;padding:16px 28px;border-radius:50px;font-family:var(--font-head);font-size:16px;font-weight:700;z-index:9999;transition:transform .4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 8px 32px rgba(232,54,93,.4);white-space:nowrap;}
+.match-notif.show{transform:translateX(-50%) translateY(0);}
+.match-progress{font-size:13px;color:var(--text2);text-align:center;margin-top:12px;}
+/* LISTS */
+.lists-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;}
+.list-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s;}
+.list-card:hover{transform:translateY(-3px);border-color:var(--border2);}
+.list-card-banner{height:110px;display:grid;grid-template-columns:1fr 1fr 1fr;overflow:hidden;}
+.list-card-banner img{width:100%;height:100%;object-fit:cover;}
+.list-card-info{padding:14px 16px;}
+.list-card-name{font-family:var(--font-head);font-size:15px;font-weight:700;margin-bottom:4px;}
+.list-card-count{font-size:12px;color:var(--text2);}
+/* CONNECT */
+.connect-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin-bottom:20px;}
+.connect-section h3{font-family:var(--font-head);font-size:18px;font-weight:700;margin-bottom:6px;}
+.connect-section p{color:var(--text2);font-size:14px;margin-bottom:20px;}
+.connected-users{display:flex;flex-wrap:wrap;gap:12px;}
+.connected-user{display:flex;align-items:center;gap:10px;background:var(--bg4);border:1px solid var(--border);border-radius:50px;padding:8px 16px 8px 8px;}
+.connected-user .avatar{width:28px;height:28px;font-size:12px;}
+.connected-user-name{font-size:13px;font-weight:600;}
+.connected-user-match{font-size:11px;color:var(--accent2);}
+.invite-box{display:flex;gap:10px;}
+.code-display{background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius);padding:12px 20px;font-family:monospace;font-size:20px;font-weight:700;letter-spacing:4px;color:var(--teal);flex:1;text-align:center;}
+/* PROFILE */
+.profile-header{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;display:flex;gap:24px;align-items:center;margin-bottom:20px;flex-wrap:wrap;}
+.profile-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--purple));display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:28px;font-weight:800;color:#fff;flex-shrink:0;}
+.profile-info h2{font-family:var(--font-head);font-size:22px;font-weight:800;}
+.profile-info p{color:var(--text2);font-size:14px;margin-top:4px;}
+.profile-stats{display:flex;gap:24px;margin-top:12px;}
+.profile-stat .val{font-family:var(--font-head);font-size:20px;font-weight:800;}
+.profile-stat .lbl{font-size:11px;color:var(--text2);}
+.genres-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.genre-tag{padding:6px 14px;border-radius:50px;font-size:12px;font-weight:600;cursor:pointer;transition:all .18s;border:1px solid var(--border);color:var(--text2);background:transparent;font-family:var(--font-body);}
+.genre-tag.selected{background:var(--accent);color:#fff;border-color:var(--accent);}
+/* ADMIN */
+.admin-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(245,185,66,.12);color:var(--gold);border:1px solid rgba(245,185,66,.25);border-radius:50px;padding:4px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:20px;}
+.admin-tabs{display:flex;gap:4px;margin-bottom:24px;border-bottom:1px solid var(--border);}
+.admin-tab{padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--text2);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .18s;font-family:var(--font-body);}
+.admin-tab:hover{color:var(--text);}
+.admin-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.admin-panel{display:none;}
+.admin-panel.active{display:block;}
+.admin-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.admin-form .fw{grid-column:1/-1;}
+.admin-table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-top:20px;overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th{background:var(--bg3);text-align:left;padding:12px 16px;font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border);}
+td{padding:12px 16px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--bg4);}
+.tbl-actions{display:flex;gap:6px;}
+.tbl-btn{padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:var(--font-body);}
+.tbl-del{background:rgba(232,54,93,.12);color:var(--accent2);}
+.tbl-del:hover{background:var(--accent);color:#fff;}
+/* EMPTY */
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;text-align:center;}
+.empty-icon{font-size:48px;margin-bottom:16px;opacity:.4;}
+.empty-state h3{font-family:var(--font-head);font-size:20px;font-weight:700;margin-bottom:8px;}
+.empty-state p{color:var(--text2);font-size:14px;max-width:320px;}
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;z-index:9998;background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:14px 20px;font-size:14px;box-shadow:0 8px 32px rgba(0,0,0,.5);transform:translateY(80px);opacity:0;transition:all .3s ease;display:flex;align-items:center;gap:10px;max-width:320px;}
+.toast.show{transform:translateY(0);opacity:1;}
+/* PAGINATION */
+.pagination{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:32px;flex-wrap:wrap;}
+.page-btn{padding:8px 14px;border-radius:var(--radius);border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-size:13px;font-weight:600;transition:all .18s;font-family:var(--font-body);}
+.page-btn:hover{border-color:var(--border2);color:var(--text);}
+.page-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.page-btn:disabled{opacity:.4;cursor:not-allowed;}
+.page-info{font-size:13px;color:var(--text2);padding:0 4px;}
+/* SPINNER */
+.spinner-wrap{display:flex;align-items:center;justify-content:center;padding:60px;grid-column:1/-1;}
+.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes pop{0%{transform:scale(0.8);opacity:0;}100%{transform:scale(1);opacity:1;}}
+.pop{animation:pop .2s ease;}
+@media(max-width:768px){.sidebar{transform:translateX(-100);}.sidebar.open{transform:translateX(0);}.main-content{margin-left:0;}.admin-form{grid-template-columns:1fr;}.dash-sections{grid-template-columns:1fr;}.detail-modal{margin:0;border-radius:0;max-height:100vh;max-width:100%;}.catalog-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));}}
+</style>
+</head>
+<body>
+<div class="landing-bg"></div>
+<div class="toast" id="toast"><span id="ti">✓</span><span id="tm">OK</span></div>
+<div class="match-notif" id="match-notif">🎉 ¡Es un MATCH!</div>
+
+<!-- LANDING -->
+<div id="page-landing" class="page active">
+  <nav class="nav">
+    <div class="nav-logo">POPLIOT<span>MOVIE</span></div>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" onclick="openAuth('login')">Iniciar sesión</button>
+      <button class="btn btn-primary" onclick="openAuth('register')">Crear cuenta</button>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="hero-eyebrow">✦ Para parejas y grupos de amigos</div>
+    <h1 class="hero-title">Descubre y comparte<span class="line2">lo que queréis ver</span></h1>
+    <p class="hero-sub">Miles de series y películas reales con sus portadas oficiales. Haz match con tu pareja o amigos con el sistema swipe de POPLIOTMOVIE.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" onclick="openAuth('register')" style="padding:14px 32px;font-size:16px;">Empezar gratis →</button>
+      <button class="btn btn-outline" onclick="openAuth('login')">Ya tengo cuenta</button>
+    </div>
+  </section>
+</div>
+
+<!-- AUTH -->
+<div class="modal-overlay" id="auth-modal" onclick="closeAuthOverlay(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAuth()">✕</button>
+    <div class="modal-logo">POPLIOT<span>MOVIE</span></div>
+    <p class="modal-sub">Tu plataforma de entretenimiento compartido</p>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="switchTab('login')">Iniciar sesión</button>
+      <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Crear cuenta</button>
+    </div>
+    <div class="auth-form-panel active" id="panel-login">
+      <div class="form-group"><label>Email</label><input class="form-control" type="email" id="li-email" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Contraseña</label><input class="form-control" type="password" id="li-pass" placeholder="••••••••"></div>
+      <button class="btn btn-primary w-full" onclick="doLogin()">Entrar →</button>
+      <div class="auth-divider">acceso rápido</div>
+      <button class="btn btn-outline w-full" onclick="quickLogin('Demo User','usuario@demo.com',false)">Demo Usuario</button>
+      <button class="btn btn-outline w-full" onclick="quickLogin('Admin','admin@popliotmovie.com',true)">Demo Admin</button>
+    </div>
+    <div class="auth-form-panel" id="panel-register">
+      <div class="form-group"><label>Nombre</label><input class="form-control" type="text" id="rg-name" placeholder="Tu nombre"></div>
+      <div class="form-group"><label>Email</label><input class="form-control" type="email" id="rg-email" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Contraseña</label><input class="form-control" type="password" id="rg-pass" placeholder="Mínimo 6 caracteres"></div>
+      <button class="btn btn-primary w-full" onclick="doRegister()">Crear cuenta →</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="page-app" class="page">
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">POPLIOT<span>MOVIE</span></div>
+      <div class="sidebar-label">Explorar</div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" onclick="goTo('dashboard')"><span class="ni">🏠</span>Inicio</button>
+        <button class="nav-item" onclick="goTo('catalog')"><span class="ni">🎬</span>Catálogo</button>
+        <button class="nav-item" onclick="goTo('match')"><span class="ni">💘</span>Match</button>
+        <button class="nav-item" onclick="goTo('lists')"><span class="ni">📋</span>Mis listas</button>
+        <div class="sidebar-label" style="margin-top:8px;">Cuenta</div>
+        <button class="nav-item" onclick="goTo('connect')"><span class="ni">🔗</span>Conectar</button>
+        <button class="nav-item" onclick="goTo('profile')"><span class="ni">👤</span>Perfil</button>
+        <button class="nav-item" id="admin-nav" onclick="goTo('admin')" style="display:none;"><span class="ni">⚙️</span>Admin</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-chip" onclick="goTo('profile')">
+          <div class="avatar" id="sb-avatar">U</div>
+          <div><div class="user-chip-name" id="sb-name">Usuario</div><div class="user-chip-role" id="sb-role">Miembro</div></div>
+        </div>
+        <button class="btn btn-ghost w-full" style="margin-top:8px;font-size:13px;" onclick="doLogout()">Cerrar sesión</button>
+      </div>
+    </aside>
+    <div class="main-content">
+      <header class="app-header">
+        <div class="search-bar">
+          <span>🔍</span>
+          <input type="text" placeholder="Buscar en TMDB: series, películas, anime..." id="search-input" oninput="handleSearch(this.value)">
+        </div>
+        <button class="btn btn-primary" style="font-size:13px;padding:9px 18px;white-space:nowrap;" onclick="goTo('match')">💘 Match</button>
+      </header>
+
+      <!-- DASHBOARD -->
+      <div class="app-view active" id="view-dashboard">
+        <div class="dash-welcome">
+          <h1>¡Hola, <span id="welcome-name">Usuario</span>! 👋</h1>
+          <p>Aquí tienes tu actividad y tus listas recientes.</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-val text-accent" id="st-liked">0</div><div class="stat-label">Me gusta</div></div>
+          <div class="stat-card"><div class="stat-val text-teal" id="st-match">0</div><div class="stat-label">Matches</div></div>
+          <div class="stat-card"><div class="stat-val text-gold" id="st-watch">0</div><div class="stat-label">Vistos</div></div>
+          <div class="stat-card"><div class="stat-val text-muted" id="st-pend">0</div><div class="stat-label">Pendientes</div></div>
+        </div>
+        <div class="dash-sections">
+          <div class="dash-section-card">
+            <div class="dsc-header"><h3>Mis Me Gusta ♥</h3><button class="btn btn-ghost" style="font-size:12px;padding:4px 10px;" onclick="goTo('lists')">Ver todo</button></div>
+            <div class="dsc-body" id="dash-liked"></div>
+          </div>
+          <div class="dash-section-card">
+            <div class="dsc-header"><h3>Matches 💘</h3><button class="btn btn-ghost" style="font-size:12px;padding:4px 10px;" onclick="goTo('match')">Hacer match</button></div>
+            <div class="dsc-body" id="dash-matched"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATALOG -->
+      <div class="app-view" id="view-catalog">
+        <h2 class="section-title" id="cat-title">Catálogo</h2>
+        <p class="text-muted" style="margin-bottom:20px;font-size:14px;" id="cat-sub">Miles de títulos con portadas reales</p>
+        <div class="catalog-filters">
+          <button class="filter-btn active" onclick="setCategory('popular','🔥 Populares',this)">🔥 Populares</button>
+          <button class="filter-btn" onclick="setCategory('movie','🎬 Películas',this)">🎬 Películas</button>
+          <button class="filter-btn" onclick="setCategory('tv','📺 Series',this)">📺 Series</button>
+          <button class="filter-btn" onclick="setCategory('anime','✨ Anime',this)">✨ Anime</button>
+          <button class="filter-btn" onclick="setCategory('documentary','📖 Documentales',this)">📖 Documentales</button>
+          <button class="filter-btn" onclick="setCategory('toprated','⭐ Top Rated',this)">⭐ Top Rated</button>
+        </div>
+        <div class="catalog-grid" id="catalog-grid"></div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+
+      <!-- MATCH -->
+      <div class="app-view" id="view-match">
+        <div class="match-container">
+          <div class="match-header"><h2>Mode Match 💘</h2><p>Desliza a la derecha si quieres verlo, a la izquierda si no.</p></div>
+          <div class="swipe-stack" id="swipe-stack"></div>
+          <div class="swipe-actions">
+            <button class="swipe-btn sb-nope" onclick="swipe('left')" title="No">✕</button>
+            <button class="swipe-btn sb-star" onclick="swipe('super')" title="Super like">⭐</button>
+            <button class="swipe-btn sb-like" onclick="swipe('right')" title="Me gusta">♥</button>
+          </div>
+          <p class="match-progress" id="match-progress"></p>
+        </div>
+      </div>
+
+      <!-- LISTS -->
+      <div class="app-view" id="view-lists">
+        <h2 class="section-title" style="margin-bottom:6px;">Mis Listas</h2>
+        <p class="text-muted" style="margin-bottom:24px;font-size:14px;">Tus colecciones personales guardadas</p>
+        <div class="lists-grid" id="lists-grid"></div>
+        <div id="sec-liked" style="margin-top:32px;display:none;">
+          <h3 class="section-title" style="font-size:20px;margin-bottom:16px;">♥ Me gusta</h3>
+          <div class="catalog-grid" id="grid-liked"></div>
+        </div>
+        <div id="sec-matched" style="margin-top:32px;display:none;">
+          <h3 class="section-title" style="font-size:20px;margin-bottom:16px;">💘 Matches</h3>
+          <div class="catalog-grid" id="grid-matched"></div>
+        </div>
+        <div id="sec-watched" style="margin-top:32px;display:none;">
+          <h3 class="section-title" style="font-size:20px;margin-bottom:16px;">✅ Vistos</h3>
+          <div class="catalog-grid" id="grid-watched"></div>
+        </div>
+      </div>
+
+      <!-- CONNECT -->
+      <div class="app-view" id="view-connect">
+        <h2 class="section-title" style="margin-bottom:6px;">Conectar cuentas</h2>
+        <p class="text-muted" style="margin-bottom:24px;font-size:14px;">Vincula tu cuenta con amigos o pareja</p>
+        <div class="connect-section">
+          <h3>Tu código de invitación</h3><p>Comparte este código:</p>
+          <div class="invite-box">
+            <div class="code-display" id="invite-code">PMV-0000</div>
+            <button class="btn btn-outline" onclick="copyCode()">📋 Copiar</button>
+          </div>
+        </div>
+        <div class="connect-section">
+          <h3>Conectar con alguien</h3><p>Introduce el código de tu amigo:</p>
+          <div class="invite-box" style="gap:10px;">
+            <input class="form-control" id="conn-input" placeholder="PMV-XXXX" style="max-width:200px;letter-spacing:2px;font-weight:600;">
+            <button class="btn btn-teal" onclick="connectUser()">Conectar</button>
+          </div>
+        </div>
+        <div class="connect-section">
+          <h3>Conectados contigo</h3><p>Personas con las que compartes listas:</p>
+          <div class="connected-users" id="conn-list">
+            <div class="connected-user"><div class="avatar" style="background:linear-gradient(135deg,#29d9c2,#9b6ff5)">M</div><div><div class="connected-user-name">María G.</div><div class="connected-user-match">Demo conectada</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="app-view" id="view-profile">
+        <div class="profile-header">
+          <div class="profile-avatar" id="prof-avatar">U</div>
+          <div class="profile-info">
+            <h2 id="prof-name">Usuario</h2><p id="prof-email">usuario@demo.com</p>
+            <div class="profile-stats">
+              <div class="profile-stat"><div class="val text-accent" id="ps-liked">0</div><div class="lbl">Me gusta</div></div>
+              <div class="profile-stat"><div class="val text-teal" id="ps-match">0</div><div class="lbl">Matches</div></div>
+              <div class="profile-stat"><div class="val text-gold" id="ps-watch">0</div><div class="lbl">Vistos</div></div>
+            </div>
+          </div>
+          <button class="btn btn-outline" style="margin-left:auto;" onclick="document.getElementById('edit-name').focus()">✏️ Editar</button>
+        </div>
+        <div class="connect-section">
+          <h3>Géneros favoritos</h3><p>Selecciona los que más te gustan:</p>
+          <div class="genres-grid" id="genres-grid"></div>
+        </div>
+        <div class="connect-section" style="margin-top:16px;">
+          <h3>Editar perfil</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="form-group"><label>Nombre</label><input class="form-control" id="edit-name"></div>
+            <div class="form-group"><label>Email</label><input class="form-control" id="edit-email"></div>
+            <div class="form-group" style="grid-column:1/-1"><label>Bio</label><textarea class="form-control" id="edit-bio" rows="2" placeholder="Cuéntanos algo sobre ti..."></textarea></div>
+            <div style="grid-column:1/-1"><button class="btn btn-primary" onclick="saveProfile()">Guardar cambios</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN -->
+      <div class="app-view" id="view-admin">
+        <div class="admin-badge">⚙️ Panel de administrador</div>
+        <h2 class="section-title" style="margin-bottom:6px;">Gestión de contenido</h2>
+        <p class="text-muted" style="margin-bottom:20px;font-size:14px;">Añade títulos extra al catálogo de TMDB</p>
+        <div class="admin-tabs">
+          <button class="admin-tab active" onclick="switchAdminTab('add')">➕ Añadir</button>
+          <button class="admin-tab" onclick="switchAdminTab('manage')">📋 Gestionar</button>
+          <button class="admin-tab" onclick="switchAdminTab('stats')">📊 Stats</button>
+        </div>
+        <div class="admin-panel active" id="admin-add">
+          <div class="admin-form">
+            <div class="form-group"><label>Título</label><input class="form-control" id="adm-title" placeholder="Nombre del título"></div>
+            <div class="form-group"><label>Tipo</label><select class="form-control" id="adm-type"><option value="movie">Película</option><option value="tv">Serie</option><option value="anime">Anime</option><option value="documentary">Documental</option></select></div>
+            <div class="form-group"><label>Año</label><input class="form-control" id="adm-year" type="number" placeholder="2024"></div>
+            <div class="form-group"><label>Género</label><input class="form-control" id="adm-genre" placeholder="Drama, Thriller..."></div>
+            <div class="form-group fw"><label>Descripción</label><textarea class="form-control" id="adm-desc" rows="3" placeholder="Sinopsis..."></textarea></div>
+            <div class="form-group"><label>Plataformas</label><input class="form-control" id="adm-plat" placeholder="Netflix, HBO..."></div>
+            <div class="form-group"><label>Trailer YouTube</label><input class="form-control" id="adm-trailer" placeholder="https://youtube.com/watch?v=..."></div>
+            <div class="form-group"><label>Puntuación (0-10)</label><input class="form-control" id="adm-score" type="number" min="0" max="10" step="0.1"></div>
+            <div class="fw"><button class="btn btn-primary" onclick="adminAdd()">Añadir al catálogo</button></div>
+          </div>
+        </div>
+        <div class="admin-panel" id="admin-manage">
+          <div class="admin-table-wrap"><table><thead><tr><th>Título</th><th>Tipo</th><th>Año</th><th>Acciones</th></tr></thead><tbody id="admin-tbody"></tbody></table></div>
+        </div>
+        <div class="admin-panel" id="admin-stats">
+          <div class="stats-row" id="admin-stats-grid" style="margin-top:20px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detail-modal" onclick="closeDetailOverlay(event)">
+  <div class="modal detail-modal">
+    <button class="modal-close" onclick="closeDetail()" style="top:10px;right:10px;z-index:10;">✕</button>
+    <div class="detail-hero" id="det-hero">
+      <img id="det-backdrop" src="" alt="">
+      <div class="detail-overlay"></div>
+      <div class="detail-actions">
+        <div class="detail-title-big" id="det-title"></div>
+        <button class="btn btn-primary" id="det-like-btn" onclick="toggleLikeDetail()">♥ Me gusta</button>
+        <button class="btn" id="det-watch-btn" onclick="toggleWatchDetail()" style="background:rgba(245,185,66,.15);color:var(--gold);border:1px solid rgba(245,185,66,.3);">✅ Visto</button>
+        <button class="trailer-btn" onclick="openTrailer()">▶ Ver trailer</button>
+      </div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-meta" id="det-meta"></div>
+      <p class="detail-desc" id="det-desc"></p>
+      <div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;">Disponible en:</div>
+      <div class="platforms-row" id="det-platforms"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const TMDB_TOKEN = 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI0ZjE5YTk4NGFjODZkYjQ1MmIyNzk0NjkwNGQwODIxZCIsIm5iZiI6MTc4MDIxNjg4Ny4zMTgsInN1YiI6IjZhMWJmNDM3ZmQyYTQ4NTE2NTdmNzNmYyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.w-eNMTLhabSLO6bqPq7RrSauJmd__nFQuU6zxc4kHhE';
+const BASE = 'https://api.themoviedb.org/3';
+const IMG = 'https://image.tmdb.org/t/p/';
+const HDR = {Authorization:'Bearer '+TMDB_TOKEN,'Content-Type':'application/json'};
+const GENRE_MAP = {28:'Acción',12:'Aventura',16:'Animación',35:'Comedia',80:'Crimen',99:'Documental',18:'Drama',10751:'Familia',14:'Fantasía',36:'Historia',27:'Terror',10402:'Música',9648:'Misterio',10749:'Romance',878:'Sci-Fi',53:'Thriller',10752:'Bélica',37:'Western',10759:'Acción & Aventura',10762:'Infantil',10763:'Noticias',10764:'Reality',10765:'Ciencia Ficción & Fantasía',10766:'Telenovela',10767:'Talk Show'};
+
+let S = {user:null,liked:[],matched:[],watched:[],custom:[],swipeQ:[],swipeIdx:0,currentDetail:null,category:'popular',page:1,totalPages:1,searchQ:'',isSearch:false,searchTimer:null};
+
+function save(){if(!S.user)return;localStorage.setItem('pmv_'+S.user.email,JSON.stringify({liked:S.liked,matched:S.matched,watched:S.watched,custom:S.custom}));}
+function load(){if(!S.user)return;const d=localStorage.getItem('pmv_'+S.user.email);if(d){const p=JSON.parse(d);S.liked=p.liked||[];S.matched=p.matched||[];S.watched=p.watched||[];S.custom=p.custom||[];}}
+
+async function api(path,params={}){
+  const url=new URL(BASE+path);
+  url.searchParams.set('language','es-ES');
+  Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,v));
+  const r=await fetch(url,{headers:HDR});
+  if(!r.ok)throw new Error(r.status);
+  return r.json();
+}
+
+async function loadCategory(cat,page){
+  const eps={popular:['/movie/popular',{}],movie:['/discover/movie',{sort_by:'popularity.desc'}],tv:['/discover/tv',{sort_by:'popularity.desc'}],anime:['/discover/tv',{with_genres:'16',sort_by:'popularity.desc'}],documentary:['/discover/movie',{with_genres:'99',sort_by:'popularity.desc'}],toprated:['/movie/top_rated',{}]};
+  const [path,extra]=eps[cat]||eps.popular;
+  return api(path,{page,...extra});
+}
+
+// AUTH
+function openAuth(tab){document.getElementById('auth-modal').classList.add('open');switchTab(tab);}
+function closeAuth(){document.getElementById('auth-modal').classList.remove('open');}
+function closeAuthOverlay(e){if(e.target.id==='auth-modal')closeAuth();}
+function switchTab(t){['login','register'].forEach(x=>{document.getElementById('tab-'+x).classList.toggle('active',x===t);document.getElementById('panel-'+x).classList.toggle('active',x===t);});}
+function doLogin(){const e=document.getElementById('li-email').value.trim(),p=document.getElementById('li-pass').value;if(!e||!p){toast('⚠️','Completa todos los campos');return;}quickLogin(e.split('@')[0],e,e.includes('admin'));}
+function doRegister(){const n=document.getElementById('rg-name').value.trim(),e=document.getElementById('rg-email').value.trim(),p=document.getElementById('rg-pass').value;if(!n||!e||!p){toast('⚠️','Completa todos los campos');return;}if(p.length<6){toast('⚠️','Contraseña mínimo 6 caracteres');return;}quickLogin(n,e,false);}
+function quickLogin(name,email,isAdmin){S.user={name,email,isAdmin};load();closeAuth();initApp();toast('🎉','¡Bienvenido, '+name+'!');}
+function doLogout(){save();S.user=null;document.getElementById('page-app').classList.remove('active');document.getElementById('page-landing').classList.add('active');toast('👋','¡Hasta pronto!');}
+
+function initApp(){
+  const u=S.user,ini=u.name[0].toUpperCase();
+  document.getElementById('sb-avatar').textContent=ini;
+  document.getElementById('sb-name').textContent=u.name;
+  document.getElementById('sb-role').textContent=u.isAdmin?'Administrador':'Miembro';
+  document.getElementById('welcome-name').textContent=u.name.split(' ')[0];
+  document.getElementById('prof-avatar').textContent=ini;
+  document.getElementById('prof-name').textContent=u.name;
+  document.getElementById('prof-email').textContent=u.email;
+  document.getElementById('edit-name').value=u.name;
+  document.getElementById('edit-email').value=u.email;
+  document.getElementById('invite-code').textContent='PMV-'+Math.random().toString(36).substring(2,6).toUpperCase();
+  if(u.isAdmin)document.getElementById('admin-nav').style.display='flex';
+  document.getElementById('page-landing').classList.remove('active');
+  document.getElementById('page-app').classList.add('active');
+  renderGenres();updateStats();renderDashboard();
+  loadCatalog('popular',1);
+  loadSwipeQueue();
+  goTo('dashboard');
+}
+
+function goTo(view){
+  document.querySelectorAll('.app-view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('view-'+view)?.classList.add('active');
+  const vs=['dashboard','catalog','match','lists','connect','profile','admin'];
+  document.querySelectorAll('.nav-item')[vs.indexOf(view)]?.classList.add('active');
+  if(view==='lists')renderLists();
+  if(view==='admin'){renderAdminTable();renderAdminStats();}
+}
+
+function setCategory(cat,label,btn){
+  S.category=cat;S.page=1;S.isSearch=false;S.searchQ='';
+  document.getElementById('search-input').value='';
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('cat-title').textContent=label;
+  loadCatalog(cat,1);
+}
+
+async function loadCatalog(cat,page){
+  const grid=document.getElementById('catalog-grid');
+  grid.innerHTML='<div class="spinner-wrap"><div class="spinner"></div></div>';
+  document.getElementById('pagination').innerHTML='';
+  try{
+    const data=await loadCategory(cat,page);
+    S.totalPages=Math.min(data.total_pages,500);S.page=page;
+    renderGrid(data.results,grid);
+    renderPagination();
+  }catch(e){grid.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">⚠️</div><h3>Error de conexión</h3><p>No se pudo conectar con TMDB.</p></div>';}
+}
+
+function renderGrid(items,grid){
+  if(!items||items.length===0){grid.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🔍</div><h3>Sin resultados</h3></div>';return;}
+  grid.innerHTML='';
+  items.forEach(item=>{
+    if(!item.title&&!item.name)return;
+    const title=item.title||item.name;
+    const year=(item.release_date||item.first_air_date||'').substring(0,4);
+    const type=item.media_type||(item.title?'movie':'tv');
+    const poster=item.poster_path?IMG+'w342'+item.poster_path:null;
+    const liked=S.liked.some(x=>x.id===item.id);
+    const typeLabel=type==='movie'?'🎬 Película':'📺 Serie';
+    const el=document.createElement('div');
+    el.className='media-card';
+    const safeItem=JSON.stringify({id:item.id,type,title,poster:item.poster_path||'',year}).replace(/"/g,'&quot;');
+    el.innerHTML=`
+      ${poster?`<img class="media-card-poster" src="${poster}" alt="${title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">`:''}
+      <div class="poster-ph" style="${poster?'display:none':'display:flex'}">🎭</div>
+      <div class="card-badge"><span class="badge badge-teal" style="font-size:10px;">${typeLabel}</span></div>
+      <button class="like-btn ${liked?'liked':''}" onclick="toggleLike(event,'${safeItem}')">${liked?'♥':'♡'}</button>
+      <div class="media-card-body">
+        <div class="media-card-title">${title}</div>
+        <div class="media-card-meta">${year}${item.vote_average?' · ⭐ '+item.vote_average.toFixed(1):''}</div>
+      </div>`;
+    el.addEventListener('click',e=>{if(!e.target.closest('.like-btn'))openDetail(item,type);});
+    grid.appendChild(el);
+  });
+}
+
+function renderPagination(){
+  const el=document.getElementById('pagination'),p=S.page,total=Math.min(S.totalPages,100);
+  if(total<=1){el.innerHTML='';return;}
+  let h=`<button class="page-btn" onclick="changePage(${p-1})" ${p<=1?'disabled':''}>← Anterior</button>`;
+  const st=Math.max(1,p-2),en=Math.min(total,p+2);
+  if(st>1)h+=`<button class="page-btn" onclick="changePage(1)">1</button>${st>2?'<span class="page-info">…</span>':''}`;
+  for(let i=st;i<=en;i++)h+=`<button class="page-btn ${i===p?'active':''}" onclick="changePage(${i})">${i}</button>`;
+  if(en<total)h+=`${en<total-1?'<span class="page-info">…</span>':''}<button class="page-btn" onclick="changePage(${total})">${total}</button>`;
+  h+=`<button class="page-btn" onclick="changePage(${p+1})" ${p>=total?'disabled':''}>Siguiente →</button>`;
+  el.innerHTML=h;
+}
+function changePage(p){if(p<1||p>S.totalPages)return;S.page=p;if(S.isSearch)doSearch(S.searchQ,p);else loadCatalog(S.category,p);document.querySelector('.main-content').scrollTo(0,0);}
+
+// SEARCH
+function handleSearch(val){
+  clearTimeout(S.searchTimer);
+  if(!val.trim()){S.isSearch=false;document.getElementById('cat-sub').textContent='Miles de títulos con portadas reales';loadCatalog(S.category,1);return;}
+  S.searchTimer=setTimeout(()=>doSearch(val.trim(),1),450);
+}
+async function doSearch(q,page){
+  S.isSearch=true;S.searchQ=q;goTo('catalog');
+  document.getElementById('cat-title').textContent='Resultados: "'+q+'"';
+  document.getElementById('cat-sub').textContent='';
+  const grid=document.getElementById('catalog-grid');
+  grid.innerHTML='<div class="spinner-wrap"><div class="spinner"></div></div>';
+  try{
+    const data=await api('/search/multi',{query:q,page});
+    S.totalPages=Math.min(data.total_pages,100);S.page=page;
+    renderGrid(data.results.filter(r=>r.media_type!=='person'),grid);
+    renderPagination();
+  }catch{grid.innerHTML='<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">⚠️</div><h3>Error de búsqueda</h3></div>';}
+}
+
+// LIKE
+function isLiked(id){return S.liked.some(x=>x.id===id);}
+function isWatched(id){return S.watched.some(x=>x.id===id);}
+
+function toggleLike(e,raw){
+  if(e&&e.stopPropagation)e.stopPropagation();
+  const item=typeof raw==='string'?JSON.parse(raw):raw;
+  const idx=S.liked.findIndex(x=>x.id===item.id);
+  const btn=e?.currentTarget;
+  if(idx===-1){S.liked.push(item);if(btn){btn.textContent='♥';btn.classList.add('liked');}toast('♥','"'+item.title+'" añadido a Me gusta');}
+  else{S.liked.splice(idx,1);if(btn){btn.textContent='♡';btn.classList.remove('liked');}toast('♡','Eliminado de Me gusta');}
+  save();updateStats();renderDashboard();
+}
+function toggleLikeDetail(){
+  const item=S.currentDetail;if(!item)return;
+  const obj={id:item.id,type:item._type,title:item.title||item.name,poster:item.poster_path||'',year:(item.release_date||item.first_air_date||'').substring(0,4)};
+  const idx=S.liked.findIndex(x=>x.id===item.id),btn=document.getElementById('det-like-btn');
+  if(idx===-1){S.liked.push(obj);btn.style.background='#d42e52';toast('♥','"'+obj.title+'" añadido a Me gusta');}
+  else{S.liked.splice(idx,1);btn.style.background='';toast('♡','Eliminado de Me gusta');}
+  save();updateStats();renderDashboard();
+}
+function toggleWatchDetail(){
+  const item=S.currentDetail;if(!item)return;
+  const obj={id:item.id,type:item._type,title:item.title||item.name,poster:item.poster_path||'',year:(item.release_date||item.first_air_date||'').substring(0,4)};
+  const idx=S.watched.findIndex(x=>x.id===item.id),btn=document.getElementById('det-watch-btn');
+  if(idx===-1){S.watched.push(obj);btn.style.background='rgba(245,185,66,.35)';toast('✅','Marcado como visto');}
+  else{S.watched.splice(idx,1);btn.style.background='';toast('↩️','Desmarcado como visto');}
+  save();updateStats();
+}
+
+// DETAIL
+async function openDetail(item,type){
+  item._type=type||item._type||(item.title?'movie':'tv');
+  S.currentDetail=item;
+  const title=item.title||item.name;
+  const year=(item.release_date||item.first_air_date||'').substring(0,4);
+  const bd=document.getElementById('det-backdrop');
+  if(item.backdrop_path){bd.src=IMG+'w1280'+item.backdrop_path;bd.style.display='';}
+  else if(item.poster_path){bd.src=IMG+'w780'+item.poster_path;bd.style.display='';}
+  else bd.style.display='none';
+  document.getElementById('det-title').textContent=title;
+  document.getElementById('det-desc').textContent=item.overview||'Sin descripción disponible.';
+  const liked=isLiked(item.id),watched=isWatched(item.id);
+  document.getElementById('det-like-btn').style.background=liked?'#d42e52':'';
+  document.getElementById('det-watch-btn').style.background=watched?'rgba(245,185,66,.35)':'';
+  document.getElementById('det-meta').innerHTML=`
+    <span class="badge badge-accent">${item._type==='movie'?'🎬 Película':'📺 Serie'}</span>
+    ${item.vote_average?`<span class="badge badge-gold">⭐ ${item.vote_average.toFixed(1)}</span>`:''}
+    ${year?`<span class="badge badge-teal">${year}</span>`:''}
+    ${(item.genre_ids||[]).slice(0,3).map(g=>`<span class="badge" style="background:var(--bg4);color:var(--text2);border:1px solid var(--border);">${GENRE_MAP[g]||''}</span>`).join('')}
+  `;
+  document.getElementById('det-platforms').innerHTML='<span style="color:var(--text3);font-size:13px;">Cargando plataformas…</span>';
+  document.getElementById('detail-modal').classList.add('open');
+  item._trailerUrl=null;
+  // Async: providers + trailer
+  Promise.all([
+    api('/'+item._type+'/'+item.id+'/watch/providers').then(d=>{
+      const es=d.results?.ES||d.results?.US||{};
+      const all=[...(es.flatrate||[]),...(es.free||[]),...(es.ads||[])];
+      const unique=[...new Map(all.map(p=>[p.provider_name,p])).values()].slice(0,6);
+      const pfClass={'Netflix':'pf-netflix','HBO Max':'pf-hbo','Max':'pf-hbo','Disney Plus':'pf-disney','Disney+':'pf-disney','Amazon Prime Video':'pf-prime','Prime Video':'pf-prime','Apple TV':'pf-apple','Apple TV+':'pf-apple'};
+      document.getElementById('det-platforms').innerHTML=unique.length
+        ?unique.map(p=>`<div class="platform-chip ${pfClass[p.provider_name]||''}">${p.provider_name}</div>`).join('')
+        :'<span style="color:var(--text3);font-size:13px;">No disponible en streaming en España actualmente</span>';
+    }).catch(()=>{document.getElementById('det-platforms').innerHTML='<span style="color:var(--text3);font-size:13px;">No se pudo obtener información de plataformas</span>';}),
+    api('/'+item._type+'/'+item.id+'/videos').then(d=>{
+      const tr=d.results?.find(v=>v.type==='Trailer'&&v.site==='YouTube')||d.results?.find(v=>v.site==='YouTube');
+      if(tr)item._trailerUrl='https://www.youtube.com/watch?v='+tr.key;
+    }).catch(()=>{})
+  ]);
+}
+function closeDetail(){document.getElementById('detail-modal').classList.remove('open');}
+function closeDetailOverlay(e){if(e.target.id==='detail-modal')closeDetail();}
+function openTrailer(){const url=S.currentDetail?._trailerUrl;if(url)window.open(url,'_blank');else toast('⚠️','Trailer no disponible aún, espera un momento y vuelve a intentarlo');}
+
+// SWIPE
+async function loadSwipeQueue(){
+  try{
+    const [a,b]=await Promise.all([api('/movie/popular',{page:Math.ceil(Math.random()*5)}),api('/tv/popular',{page:Math.ceil(Math.random()*5)})]);
+    const items=[...a.results.map(m=>({...m,_type:'movie'})),...b.results.map(t=>({...t,_type:'tv'}))];
+    shuffle(items);S.swipeQ=items;S.swipeIdx=0;renderSwipe();
+  }catch(e){}
+}
+function renderSwipe(){
+  const stack=document.getElementById('swipe-stack');stack.innerHTML='';
+  const rem=S.swipeQ.slice(S.swipeIdx);
+  if(rem.length===0){
+    stack.innerHTML='<div class="empty-state" style="position:absolute;inset:0;"><div class="empty-icon">🎉</div><h3>¡Visto todo!</h3><p>Carga más títulos para seguir.</p><button class="btn btn-primary" style="margin-top:16px;" onclick="loadSwipeQueue()">Más títulos</button></div>';
+    document.getElementById('match-progress').textContent='';return;
+  }
+  rem.slice(0,3).reverse().forEach((item,i,arr)=>{
+    const isTop=i===arr.length-1;
+    const scale=1-(arr.length-1-i)*0.04,ty=(arr.length-1-i)*8;
+    const card=document.createElement('div');card.className='swipe-card';
+    card.style.transform=`scale(${scale}) translateY(${ty}px)`;card.style.zIndex=i;
+    const poster=item.poster_path?IMG+'w500'+item.poster_path:null;
+    const title=item.title||item.name;
+    const year=(item.release_date||item.first_air_date||'').substring(0,4);
+    card.innerHTML=`
+      ${poster?`<img src="${poster}" alt="${title}" style="width:100%;height:100%;object-fit:cover;">`:'<div style="width:100%;height:100%;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:60px;opacity:.25;">🎭</div>'}
+      <div class="swipe-ind like">LIKE</div>
+      <div class="swipe-ind nope">NOPE</div>
+      <div class="swipe-overlay">
+        <div class="swipe-title">${title}</div>
+        <div class="swipe-meta">${year} · ${item._type==='movie'?'Película':'Serie'}${item.vote_average?' · ⭐ '+item.vote_average.toFixed(1):''}</div>
+      </div>`;
+    if(isTop)setupDrag(card,item);
+    stack.appendChild(card);
+  });
+  document.getElementById('match-progress').textContent=`${S.swipeIdx} de ${S.swipeQ.length} vistos`;
+}
+function setupDrag(card,item){
+  let sx=0,sy=0,drag=false,cx=0,cy=0;
+  const likeEl=card.querySelector('.swipe-ind.like'),nopeEl=card.querySelector('.swipe-ind.nope');
+  const move=(x,y)=>{cx=x-sx;cy=y-sy;card.style.transform=`translateX(${cx}px) translateY(${cy}px) rotate(${cx*0.08}deg)`;likeEl.style.opacity=Math.max(0,cx/80);nopeEl.style.opacity=Math.max(0,-cx/80);};
+  const end=()=>{if(!drag)return;drag=false;card.style.transition='';if(cx>80)swipe('right');else if(cx<-80)swipe('left');else{card.style.transform='';likeEl.style.opacity=0;nopeEl.style.opacity=0;}cx=0;};
+  card.addEventListener('mousedown',e=>{sx=e.clientX;sy=e.clientY;drag=true;card.style.transition='none';});
+  document.addEventListener('mousemove',e=>{if(drag)move(e.clientX,e.clientY);});
+  document.addEventListener('mouseup',end);
+  card.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;drag=true;card.style.transition='none';},{passive:true});
+  card.addEventListener('touchmove',e=>{if(drag)move(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+  card.addEventListener('touchend',end);
+}
+function swipe(dir){
+  if(S.swipeIdx>=S.swipeQ.length)return;
+  const item=S.swipeQ[S.swipeIdx];
+  const stack=document.getElementById('swipe-stack'),top=stack.lastElementChild;
+  if(!top||!top.classList.contains('swipe-card'))return;
+  const tx=dir==='right'?window.innerWidth:-window.innerWidth;
+  top.style.transition='transform .4s ease,opacity .4s ease';
+  top.style.transform=`translateX(${tx}px) rotate(${dir==='right'?25:-25}deg)`;
+  top.style.opacity='0';
+  if(dir==='right'||dir==='super'){
+    const obj={id:item.id,type:item._type,title:item.title||item.name,poster:item.poster_path||'',year:(item.release_date||item.first_air_date||'').substring(0,4)};
+    if(!isLiked(item.id))S.liked.push(obj);
+    if(Math.random()>0.45){if(!S.matched.find(x=>x.id===item.id))S.matched.push(obj);setTimeout(()=>showMatch(obj.title),600);}
+    else toast('♥','"'+(item.title||item.name)+'" añadido');
+    save();
+  }else toast('✕','Siguiente...');
+  S.swipeIdx++;updateStats();renderDashboard();
+  setTimeout(renderSwipe,400);
+}
+function showMatch(title){
+  const el=document.getElementById('match-notif');
+  el.textContent='🎉 ¡Match con "'+title+'"!';el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),3000);
+}
+
+// DASHBOARD
+function renderDashboard(){
+  updateStats();
+  const liked5=S.liked.slice(-5).reverse();
+  document.getElementById('dash-liked').innerHTML=liked5.length===0
+    ?'<div class="empty-state" style="padding:30px 20px;"><div class="empty-icon">♥</div><p>Explora el catálogo y añade favoritos</p></div>'
+    :liked5.map(m=>`<div class="list-item">${m.poster?`<img class="list-thumb" src="${IMG}w92${m.poster}" alt="">`:'<div class="list-thumb" style="display:flex;align-items:center;justify-content:center;font-size:18px;opacity:.3;">🎭</div>'}<div class="list-info"><h4>${m.title}</h4><p>${m.year} · ${m.type==='movie'?'Película':'Serie'}</p></div><span style="margin-left:auto;font-size:18px;color:var(--accent);">♥</span></div>`).join('');
+  const match5=S.matched.slice(-5).reverse();
+  document.getElementById('dash-matched').innerHTML=match5.length===0
+    ?'<div class="empty-state" style="padding:30px 20px;"><div class="empty-icon">💘</div><p>¡Haz swipe para crear matches!</p></div>'
+    :match5.map(m=>`<div class="list-item">${m.poster?`<img class="list-thumb" src="${IMG}w92${m.poster}" alt="">`:'<div class="list-thumb" style="display:flex;align-items:center;justify-content:center;font-size:18px;opacity:.3;">🎭</div>'}<div class="list-info"><h4>${m.title}</h4><p>${m.year}</p></div><div class="match-pill">💘 Match</div></div>`).join('');
+}
+function updateStats(){
+  const l=S.liked.length,m=S.matched.length,w=S.watched.length;
+  ['st-liked','ps-liked'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=l;});
+  ['st-match','ps-match'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=m;});
+  ['st-watch','ps-watch'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=w;});
+  const pe=document.getElementById('st-pend');if(pe)pe.textContent=l-w;
+}
+
+// LISTS
+function renderLists(){
+  const lists=[
+    {name:'Me gusta ♥',items:S.liked,sec:'liked'},
+    {name:'Matches 💘',items:S.matched,sec:'matched'},
+    {name:'Vistos ✅',items:S.watched,sec:'watched'},
+  ];
+  document.getElementById('lists-grid').innerHTML=lists.map(l=>`
+    <div class="list-card" onclick="showSection('${l.sec}')">
+      <div class="list-card-banner">
+        ${l.items.slice(0,3).map(m=>m.poster?`<img src="${IMG}w185${m.poster}" alt="">`:'<div style="background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:24px;opacity:.25;">🎭</div>').join('')}
+        ${l.items.length<3?Array(3-l.items.length).fill('<div style="background:var(--bg4);"></div>').join(''):''}
+      </div>
+      <div class="list-card-info"><div class="list-card-name">${l.name}</div><div class="list-card-count">${l.items.length} título${l.items.length!==1?'s':''}</div></div>
+    </div>`).join('');
+  renderListGrid('grid-liked','sec-liked',S.liked);
+  renderListGrid('grid-matched','sec-matched',S.matched);
+  renderListGrid('grid-watched','sec-watched',S.watched);
+}
+function renderListGrid(gridId,secId,items){
+  const sec=document.getElementById(secId),grid=document.getElementById(gridId);
+  if(!sec||!grid)return;
+  sec.style.display=items.length>0?'block':'none';
+  grid.innerHTML=items.map(item=>`
+    <div class="media-card" onclick="openDetailById(${item.id},'${item.type}')">
+      ${item.poster?`<img class="media-card-poster" src="${IMG}w342${item.poster}" alt="${item.title}" loading="lazy">`:'<div class="poster-ph">🎭</div>'}
+      <button class="like-btn liked" onclick="removeLiked(event,${item.id})">♥</button>
+      <div class="media-card-body"><div class="media-card-title">${item.title}</div><div class="media-card-meta">${item.year} · ${item.type==='movie'?'Película':'Serie'}</div></div>
+    </div>`).join('');
+}
+function showSection(sec){
+  ['liked','matched','watched'].forEach(s=>{const el=document.getElementById('sec-'+s);if(el)el.style.display=(s===sec&&S[s].length>0)?'block':'none';});
+}
+function removeLiked(e,id){e.stopPropagation();S.liked=S.liked.filter(x=>x.id!==id);save();updateStats();renderLists();renderDashboard();toast('♡','Eliminado de Me gusta');}
+async function openDetailById(id,type){
+  try{const data=await api('/'+type+'/'+id);data._type=type;openDetail(data,type);}
+  catch{toast('⚠️','Error al cargar el detalle');}
+}
+
+// CONNECT
+function copyCode(){const c=document.getElementById('invite-code').textContent;navigator.clipboard?.writeText(c).then(()=>toast('📋','Código copiado')).catch(()=>toast('📋','Código: '+c));}
+function connectUser(){
+  const code=document.getElementById('conn-input').value.trim().toUpperCase();
+  if(!code.startsWith('PMV-')||code.length<8){toast('⚠️','Código inválido');return;}
+  const names=['Alex','Sam','Jordan','Morgan','Casey'],name=names[Math.floor(Math.random()*names.length)];
+  const colors=['#9b6ff5','#29d9c2','#f5b942','#e8365d'],c=colors[Math.floor(Math.random()*colors.length)];
+  const el=document.getElementById('conn-list'),u=document.createElement('div');
+  u.className='connected-user pop';u.innerHTML=`<div class="avatar" style="background:${c}">${name[0]}</div><div><div class="connected-user-name">${name}</div><div class="connected-user-match">Recién conectado</div></div>`;
+  el.appendChild(u);document.getElementById('conn-input').value='';toast('🎉','¡Conectado con '+name+'!');
+}
+
+// PROFILE
+const GENRES=['Acción','Terror','Drama','Comedia','Thriller','Sci-Fi','Romántico','Anime','Documental','Fantasía','Histórico','Misterio'];
+function renderGenres(){document.getElementById('genres-grid').innerHTML=GENRES.map(g=>`<button class="genre-tag" onclick="this.classList.toggle('selected')">${g}</button>`).join('');}
+function saveProfile(){
+  const n=document.getElementById('edit-name').value.trim(),e=document.getElementById('edit-email').value.trim();
+  if(n){S.user.name=n;document.getElementById('prof-name').textContent=n;document.getElementById('sb-name').textContent=n;document.getElementById('welcome-name').textContent=n.split(' ')[0];}
+  if(e){S.user.email=e;document.getElementById('prof-email').textContent=e;}
+  toast('✅','Perfil actualizado');
+}
+
+// ADMIN
+function switchAdminTab(tab){
+  const tabs=['add','manage','stats'];
+  document.querySelectorAll('.admin-tab').forEach((t,i)=>t.classList.toggle('active',tabs[i]===tab));
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('admin-'+tab)?.classList.add('active');
+}
+function adminAdd(){
+  const title=document.getElementById('adm-title').value.trim();
+  if(!title){toast('⚠️','El título es obligatorio');return;}
+  const obj={id:Date.now(),title,_type:document.getElementById('adm-type').value,year:document.getElementById('adm-year').value,genre:document.getElementById('adm-genre').value,desc:document.getElementById('adm-desc').value,platforms:document.getElementById('adm-plat').value.split(',').map(s=>s.trim()).filter(Boolean),trailer:document.getElementById('adm-trailer').value.trim(),score:parseFloat(document.getElementById('adm-score').value)||7};
+  S.custom.push(obj);save();
+  ['adm-title','adm-year','adm-genre','adm-desc','adm-plat','adm-trailer','adm-score'].forEach(id=>document.getElementById(id).value='');
+  renderAdminTable();renderAdminStats();toast('✅','"'+title+'" añadido');switchAdminTab('manage');
+}
+function renderAdminTable(){document.getElementById('admin-tbody').innerHTML=S.custom.length===0?'<tr><td colspan="4" style="text-align:center;color:var(--text3);padding:24px;">Sin títulos personalizados aún</td></tr>':S.custom.map(m=>`<tr><td><strong>${m.title}</strong></td><td><span class="badge badge-teal" style="font-size:10px;">${m._type}</span></td><td>${m.year||'—'}</td><td><div class="tbl-actions"><button class="tbl-btn tbl-del" onclick="delCustom(${m.id})">Eliminar</button></div></td></tr>`).join('');}
+function delCustom(id){S.custom=S.custom.filter(m=>m.id!==id);save();renderAdminTable();renderAdminStats();toast('🗑️','Eliminado');}
+function renderAdminStats(){document.getElementById('admin-stats-grid').innerHTML=`<div class="stat-card"><div class="stat-val text-accent">${S.liked.length}</div><div class="stat-label">Me gusta totales</div></div><div class="stat-card"><div class="stat-val text-teal">${S.matched.length}</div><div class="stat-label">Matches totales</div></div><div class="stat-card"><div class="stat-val text-gold">${S.watched.length}</div><div class="stat-label">Vistos</div></div><div class="stat-card"><div class="stat-val">${S.custom.length}</div><div class="stat-label">Títulos personalizados</div></div>`;}
+
+// TOAST
+let _tt;
+function toast(icon,msg){const t=document.getElementById('toast');document.getElementById('ti').textContent=icon;document.getElementById('tm').textContent=msg;t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),2800);}
+
+// UTILS
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+</script>
+</body>
+</html>
